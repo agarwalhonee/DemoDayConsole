@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Demo-Day Stage &amp; Q&amp;A Console</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-dot" id="live-dot" aria-hidden="true"></div>
+      <div>
+        <h1>Demo-Day Stage &amp; Q&amp;A Console</h1>
+        <p class="subtitle">Live pitch pacing &amp; panel notes &middot; Local session storage</p>
+      </div>
+    </div>
+    <div class="shortcuts" aria-label="Keyboard shortcuts">
+      <span><kbd>Space</kbd> Start/Pause</span>
+      <span><kbd>Q</kbd> Pitch/Q&amp;A</span>
+      <span><kbd>N</kbd> Next</span>
+      <span><kbd>R</kbd> Reset</span>
+    </div>
+  </header>
+
+  <main class="console-grid">
+    <!-- Left: Speaker Queue -->
+    <aside class="panel queue-panel" aria-label="Speaker Queue">
+      <div class="panel-header">
+        <h2>Speaker Queue</h2>
+        <span class="badge" id="queue-count">0 teams</span>
+      </div>
+
+      <ul class="queue-list" id="queue-list"></ul>
+
+      <form class="add-form" id="add-speaker-form">
+        <input type="text" id="new-name" placeholder="Startup name" required />
+        <input type="text" id="new-sector" placeholder="Sector (e.g., AI)" required />
+        <button type="submit" class="btn btn-secondary">+ Add to Queue</button>
+      </form>
+    </aside>
+
+    <!-- Center: Stage Clock -->
+    <section class="panel stage-panel" aria-label="Stage Timer">
+      <div class="stage-meta">
+        <span class="mode-pill" id="mode-pill">Pitch Slot</span>
+        <span class="sector-label" id="current-sector">—</span>
+      </div>
+
+      <h2 class="current-name" id="current-name">Select a startup</h2>
+      <p class="current-topic" id="current-topic"></p>
+
+      <div class="timer-display" id="timer-display" aria-live="polite">03:00</div>
+      <div class="timer-status" id="timer-status">Ready to start</div>
+
+      <div class="progress-track" aria-hidden="true">
+        <div class="progress-fill" id="progress-fill"></div>
+      </div>
+
+      <div class="controls">
+        <button type="button" class="btn btn-primary" id="start-pause-btn">Start</button>
+        <button type="button" class="btn btn-secondary" id="switch-mode-btn">Switch to Q&amp;A</button>
+        <button type="button" class="btn btn-secondary" id="reset-btn">Reset</button>
+        <button type="button" class="btn btn-secondary" id="next-btn">Next Startup &rarr;</button>
+      </div>
+    </section>
+
+    <!-- Right: Q&A Notes -->
+    <aside class="panel notes-panel" aria-label="Live Q&A Notes">
+      <div class="panel-header">
+        <h2>Live Q&amp;A Notes</h2>
+        <span class="save-indicator" id="save-indicator">Saved</span>
+      </div>
+      <p class="notes-hint">Panel questions, follow-ups, and committee flags for <strong id="notes-startup-label">—</strong>.</p>
+      <textarea
+        id="notes-input"
+        class="notes-area"
+        placeholder="Type panel questions, traction gaps, or investor follow-ups..."
+      ></textarea>
+
+      <div class="notes-actions">
+        <button type="button" class="btn btn-secondary" id="copy-notes-btn">Copy Summary</button>
+        <button type="button" class="btn btn-secondary" id="export-notes-btn">Export All Notes</button>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <span>Built with pure HTML5, CSS3 &amp; Vanilla JavaScript</span>
+    <span>Data persists locally in your browser via <code>localStorage</code></span>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>
