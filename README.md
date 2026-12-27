@@ -2,9 +2,6 @@
 
 A dark-mode live-ops console for pacing startup pitches, managing a speaker queue, and capturing panel Q&A notes—built with pure HTML5, CSS3, and vanilla JavaScript.
 
-## Live Demo
-`https://<your-username>.github.io/<console-repo-name>/`
-
 ## Key Features
 - **Pitch & Q&A Countdown Timer:** Switches between 3:00 pitch and 2:00 Q&A slots, with amber final-minute warnings and red overtime tracking.
 - **Speaker Queue:** Click any startup to load it on stage, add new teams on the fly, or remove entries.
